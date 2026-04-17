@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobapp.Controller">
+    
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="Appearance">
+                <Menu text="Font Family">
+                    <MenuItem text="Arial" onAction="#changeFontFamily"/>
+                    <MenuItem text="Times New Roman" onAction="#changeFontFamily"/>
+                    <MenuItem text="Verdana" onAction="#changeFontFamily"/>
+                    <MenuItem text="Courier New" onAction="#changeFontFamily"/>
+                </Menu>
+                <Menu text="Font Size">
+                    <MenuItem text="Small (12px)" onAction="#changeFontSize"/>
+                    <MenuItem text="Medium (16px)" onAction="#changeFontSize"/>
+                    <MenuItem text="Large (20px)" onAction="#changeFontSize"/>
+                </Menu>
+                <Menu text="Font Style">
+                    <MenuItem text="Normal" onAction="#changeFontStyle"/>
+                    <MenuItem text="Bold" onAction="#changeFontStyle"/>
+                    <MenuItem text="Italic" onAction="#changeFontStyle"/>
+                </Menu>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About" onAction="#handleAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.4">
+            
+            <!-- Left Panel: Personal Information -->
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Personal Information" style="-fx-font-size: 18; -fx-font-weight: bold;">
+                    <font>
+                        <Font size="18" />
+                    </font>
+                </Label>
+                
+                <VBox spacing="5">
+                    <Label text="Full Name:"/>
+                    <TextField fx:id="txtFullName" promptText="Enter your full name"/>
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label text="Address:"/>
+                    <TextArea fx:id="txtAddress" promptText="Enter your address" prefRowCount="2"/>
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label text="Phone Number:"/>
+                    <TextField fx:id="txtPhone" promptText="Enter phone number"/>
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label text="Marital Status:"/>
+                    <ComboBox fx:id="comboMaritalStatus" promptText="Select marital status"/>
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label text="Birthdate:"/>
+                    <DatePicker fx:id="dateBirthdate" promptText="Select birthdate"/>
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label text="Profile Image:"/>
+                    <Button fx:id="btnUploadImage" text="Upload Image" onAction="#handleUploadImage"/>
+                    <ImageView fx:id="imgProfile" fitHeight="100" fitWidth="100" preserveRatio="true"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Right Panel: Skills and Cover Letter -->
+            <VBox spacing="15" style="-fx-padding: 20;">
+                
+                <Label text="Skills" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Available Skills:"/>
+                        <ListView fx:id="listAvailableSkills" prefHeight="150"/>
+                    </VBox>
+                    
+                    <VBox alignment="CENTER" spacing="10">
+                        <Button fx:id="btnMoveRight" text="→" onAction="#handleMoveRight" prefWidth="50"/>
+                        <Button fx:id="btnMoveLeft" text="←" onAction="#handleMoveLeft" prefWidth="50"/>
+                    </VBox>
+                    
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Selected Skills:"/>
+                        <ListView fx:id="listSelectedSkills" prefHeight="150"/>
+                    </VBox>
+                </HBox>
+                
+                <Separator/>
+                
+                <Label text="Cover Letter" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                
+                <Button fx:id="btnUploadCover" text="Upload Cover Letter" onAction="#handleUploadCoverLetter" maxWidth="200"/>
+                
+                <TextArea fx:id="txtCoverLetter" promptText="Cover letter will appear here..." prefRowCount="8" wrapText="true"/>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Cover Letter Font Size:"/>
+                    <Slider fx:id="sliderFontSize" min="10" max="30" value="14" showTickLabels="true" showTickMarks="true" majorTickUnit="5" blockIncrement="2"/>
+                    <Label fx:id="lblFontSizeValue" text="14"/>
+                </HBox>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Form Background Color:"/>
+                    <ColorPicker fx:id="colorPicker" onAction="#handleColorChange"/>
+                </HBox>
+                
+                <Button fx:id="btnSave" text="Save Application" onAction="#handleSave" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" maxWidth="200"/>
+                
+            </VBox>
+        </SplitPane>
+    </center>
+    
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10"/>
+    </padding>
+</BorderPane>
